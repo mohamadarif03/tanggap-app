@@ -1,0 +1,44 @@
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
+
+import AdminLayout from './layouts/AdminLayout';
+
+// import Landing from './pages/public/Landing';
+// import Login from './pages/public/Login';
+// import Emergency from './pages/public/Emergency';
+import Dashboard from './pages/admin/Dashboard';
+import Inventory from './pages/admin/Inventory';
+
+function App() {
+  useEffect(() => {
+    AOS.init({
+      duration: 800,
+      once: true,
+      easing: 'ease-out-cubic',
+    });
+  }, []);
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* <Route path="/" element={<Landing />} /> */}
+        {/* <Route path="/login" element={<Login />} /> */}
+        {/* <Route path="/darurat" element={<Emergency />} /> */}
+        
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Navigate to="/admin/dashboard" replace />} />
+          
+          <Route path="dashboard" element={<Dashboard />} />
+          {/* <Route path="sos" element={<SosList />} /> */}
+          <Route path="inventory" element={<Inventory />} />
+        </Route>
+
+        <Route path="*" element={<div>Halaman tidak ditemukan</div>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
